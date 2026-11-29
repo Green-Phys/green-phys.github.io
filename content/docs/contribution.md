@@ -21,7 +21,9 @@ put a detailed and reproducible description.
 
 ## Contributing to Green
 
-Ongoing development happens in the `devel` branch for all `Green` projects.
+Ongoing development happens on the default branch of each `Green` project
+(`main`, or `master` for `green-mbtools` and `green-hubbard`). Please open
+pull requests against that branch.
 
 Commits should be small and atomic. A commit is atomic when, after it is
 applied, the codebase, tests and all, still work as expected. Small
@@ -80,10 +82,10 @@ Specifically, every source file should start with the MIT copyright header:
 Please adjust the year in the copyright header and enter the name of the copyright holders.
 
 
-The include guards for header files should follow the pattern `{PROJECT}_{FILENAME}_H`.
+The include guards for header files should follow the pattern `GREEN_{PROJECT}_{FILENAME}_H`.
 This means that for the file `new_feature.h` in the project `green-sc`, the include guard should
-be `SC_NEW_FEATURE_H`, for `another_feature.h` in project `green-mbpt`, the include
-guard should be `MBPT_ANOTHER_FEATURE_H`, and so on.
+be `GREEN_SC_NEW_FEATURE_H`, for `another_feature.h` in project `green-mbpt`, the include
+guard should be `GREEN_MBPT_ANOTHER_FEATURE_H`, and so on.
 
 
 ### Testing your changes
@@ -106,7 +108,7 @@ so that other people can use them as well. If you found some feature that has
 not been properly documented, you are welcome to let us know and propose a feature description.
 
 The main documentation for all `Green` projects is located at [Green web-site](https://green-phys.org).
-We use the [Hugo](https://github.com/gohugoio/hugo) framework with the [relearn](https://github.com/McShelby/hugo-theme-relearn) theme.
+We use the [Hugo](https://github.com/gohugoio/hugo) framework with the [Hextra](https://github.com/imfing/hextra) theme.
 All documentation uses the MarkDown format.
 
 

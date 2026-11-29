@@ -1,5 +1,5 @@
 ---
-title: 
+title: Main Developers
 linkTitle: Main Developers
 weight: 7
 icon: user-group
@@ -25,7 +25,9 @@ prev: "/docs/troubleshoot"
 
 {{<person name="Tianran Chen" head="/headshots/tchen.jpg" link="https://www.wcupa.edu/_admin/research/forms/ram-research-directory/profile.aspx?id=104" />}}
 
-{{< person name="Sergei Iskakov" contact="siskakov@umich.edu" head="/headshots/siskakov.jpg" link="https://scholar.google.com/citations?user=NZ93EwYAAAAJ" />}}
+{{<person name="Selina Dirnböck" link="https://scholar.google.com/citations?user=MQ3Ln7EAAAAJ&hl=en" />}}
+
+{{<person name="Sergei Iskakov" contact="siskakov@umich.edu" head="/headshots/siskakov.jpg" link="https://scholar.google.com/citations?user=GHL-dHgAAAAJ&hl=en" />}}
 
 {{<person name="Agnieszka Jażdżewska" link="https://m.fuw.edu.pl/phd-students.html?show=481931" />}}
 
@@ -33,7 +35,9 @@ prev: "/docs/troubleshoot"
 
 {{<person name="Pavel Pokhilko" head="/headshots/pokhilko.jpg" link="https://scholar.google.com/citations?hl=en&user=7yROcoIAAAAJ" />}}
 
-{{<person name="Munkhorgil Wang" head="/headshots/munkhw.jpg" link="https://scholar.google.com/citations?hl=en&user=ndw73lcAAAAJ" />}}
+{{<person name="Munkhorgil Wang" head="/headshots/munkhw.jpg" link="https://scholar.google.com/citations?hl=en&user=8Xu2xGMAAAAJ" />}}
+
+{{<person name="Chenan Wei" link="https://scholar.google.com/citations?user=0GjBB_AAAAAJ&hl=en" />}}
 
 {{<person name="Ming Wen" link="https://scholar.google.com/citations?hl=en&user=t7HA5-sAAAAJ" />}}
 

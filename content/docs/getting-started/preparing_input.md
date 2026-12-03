@@ -29,6 +29,20 @@ psuedo potential using `--pseudo` keyword.
 By default, `init_data_df.py` generates [`input.h5`](/docs/components/data-formats/input-file/), which contains the system parameters, symmetry metadata, and initial mean-field solution needed by `green-mbpt`. In addition, the script generates two directories of density-fitted Coulomb integrals: `df_hf_int`, used for the mean-field (Hartree–Fock) part, and `df_int`, used for the correlated (GW/GF2) part, which includes the [finite-size correction](#finite-size-correction) described below.
 The one-body integrals (overlap, core Hamiltonian, Fock matrix) are stored in `input.h5`. The directory names can be changed with `--hf_int_path` and `--int_path`.
 
+### Mean-field convergence
+
+The PySCF mean-field calculation that produces the initial solution can be controlled with:
+
+  - `--max_iter`  maximum number of mean-field iterations (default `100`).
+  - `--damping`  damping factor for the density matrix between iterations (default `0`, no damping).
+  - `--diis_space`  number of DIIS vectors kept (default `16`).
+  - `--diis_start_cycle`  iteration at which DIIS extrapolation starts (default `1`).
+  - `--init_guess`  PySCF initial guess: `minao` (default), `atom`, or `hcore`. It is used only for a fresh start: a `tmp.chk` checkpoint in the working directory, or a density matrix given with `--dm0`, takes precedence.
+  - `--smearing_method`  occupation smearing, `fermi` (Fermi–Dirac) or `gauss` (Gaussian); off by default. Requires `--smearing_sigma`, the smearing width in Hartree.
+
+`--diis_space`, `--diis_start_cycle`, `--init_guess`, and the smearing options were added after `green-mbtools` 1.1.0; the defaults reproduce the earlier behavior.
+Smearing changes the mean-field solution written to `input.h5`, not only its convergence: the stored Fock and density matrices are those of the smeared calculation. Report the method and width with any results obtained from it.
+
 ### High-symmetry path
 
 After the simulation is performed, results (such as band structures) could be displayed along a high-symmetry path.

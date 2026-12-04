@@ -72,7 +72,7 @@ After all the preparations are done, SEET can be run as
   --mixing_type CDIIS --diis_start 2 --diis_size 5 --mixing_weight 0.3 \
   --seet_input transform.h5 --bath_file bath.txt  \
   --impurity_solver_exec <path to seet ED solver> \
-  --impurity_solver_params " --arpack.NEV=8 --arpack.NCV=20 --lanc.NOMEGA=1000 --FREQ_FILE=<installation path>/share/ir/1e4.h5 --FREQ_PATH=/fermi/ngrid " \
+  --impurity_solver_params " --solver.NEV=8 --solver.NCV=20 --lanc.NOMEGA=1000 --FREQ_FILE=<installation path>/share/ir/1e4.h5 --FREQ_PATH=/fermi/ngrid " \
   --dc_data_prefix "dc_int" \
   --seet_root_dir "./seet" \
   --spin_symm true
@@ -86,6 +86,11 @@ The following parameters in additional to regular `Green` parameters are used
  - `--bath_file` -- initial guess for impurity bath parameters
  - `--impurity_solver_exec` -- path to `seet_solvers` exact diagonalization executable
  - `--impurity_solver_params` -- parameters for Exact diagonalization solver
+   (`--solver.NEV` -- number of lowest eigenpairs computed in each symmetry sector that survives
+   the pruning sweep; `--solver.NCV` -- Krylov subspace size for that diagonalization, which must exceed
+   `--solver.NEV`; see `<path to seet ED solver> --help` for the full list). Builds of `green-seet-solvers`
+   from before these options were renamed accept only the older names `--arpack.NEV` and
+   `--arpack.NCV`; current builds accept both.
  - `--dc_data_prefix` -- prefix for double-counting directories (has to be `dc_int`)
  - `--seet_root_dir` -- root directory for `SEET` intermediate input/outputs
  - `--spin_symm` -- whether the bath spin-symmetrization is needed during bath-fitting

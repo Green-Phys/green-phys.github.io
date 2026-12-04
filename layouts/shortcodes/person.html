@@ -25,10 +25,12 @@
 <br/>
 </div>
 
+{{- with $head }}
 <div style="display: inline-block; width:200px">
 <figure>
-<img src="{{- $head }}" width="150px"/>
+<img src="{{- . }}" width="150px"/>
 </figure>
 </div>
+{{- end }}
 </div>
 <hr/>

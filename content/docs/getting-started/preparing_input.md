@@ -38,7 +38,7 @@ The PySCF mean-field calculation that produces the initial solution can be contr
   - `--diis_space`  number of DIIS vectors kept (default `16`).
   - `--diis_start_cycle`  iteration at which DIIS extrapolation starts (default `1`).
   - `--init_guess`  PySCF initial guess: `minao` (default), `atom`, or `hcore`. It is used only for a fresh start: a `tmp.chk` checkpoint in the working directory, or a density matrix given with `--dm0`, takes precedence.
-  - `--smearing_method`  occupation smearing, `fermi` (Fermi–Dirac) or `gauss` (Gaussian); off by default. Requires `--smearing_sigma`, the smearing width in Hartree.
+  - `--smearing_method`  occupation smearing, `fermi` (Fermi–Dirac) or `gauss` (Gaussian); off by default. Requires `--smearing_sigma`, the smearing width in Hartree. Not available for molecular calculations with `--x2c 2`, which `green-mbtools` rejects; periodic `--x2c 2` calculations support smearing.
 
 `--diis_space`, `--diis_start_cycle`, `--init_guess`, and the smearing options were added after `green-mbtools` 1.1.0; the defaults reproduce the earlier behavior.
 Smearing changes the mean-field solution written to `input.h5`, not only its convergence: the stored Fock and density matrices are those of the smeared calculation. Report the method and width with any results obtained from it.

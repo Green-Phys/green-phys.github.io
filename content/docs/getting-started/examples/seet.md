@@ -71,8 +71,8 @@ After all the preparations are done, SEET can be run as
   --grid_file ir/1e4.h5 --itermax 1 --results_file sim.seet.h5 --weak_results sim.h5 --embedding_type SEET  \
   --mixing_type CDIIS --diis_start 2 --diis_size 5 --mixing_weight 0.3 \
   --seet_input transform.h5 --bath_file bath.txt  \
-  --impurity_solver_exec <path to seet ED solver> \
-  --impurity_solver_params " --arpack.NEV=8 --arpack.NCV=20 --lanc.NOMEGA=1000 --FREQ_FILE=<installation path>/share/ir/1e4.h5 --FREQ_PATH=/fermi/ngrid " \
+  --impurity_solver_exec <installation path>/bin/ed_solver \
+  --impurity_solver_params " --solver.NEV=8 --solver.NCV=20 --FREQ_FILE=<installation path>/share/ir/1e4.h5 --FREQ_PATH=/fermi/ngrid " \
   --dc_data_prefix "dc_int" \
   --seet_root_dir "./seet" \
   --spin_symm true
@@ -89,6 +89,21 @@ The following parameters in additional to regular `Green` parameters are used
  - `--dc_data_prefix` -- prefix for double-counting directories (has to be `dc_int`)
  - `--seet_root_dir` -- root directory for `SEET` intermediate input/outputs
  - `--spin_symm` -- whether the bath spin-symmetrization is needed during bath-fitting
+
+#### ED solver parameters
+
+`solver.NEV=8` requests eight eigenpairs per surviving particle-number/spin sector, and
+`solver.NCV=20` sets the Krylov subspace size for that production diagonalization.
+The preliminary ground-state pruning sweep always uses one eigenpair and has a separate
+`prune.NCV` parameter (default `7`). Increasing `solver.NCV` does not change the pruning
+subspace size. The legacy names `arpack.NEV`, `arpack.NCV`, and `single.NCV` remain aliases
+for `solver.NEV`, `solver.NCV`, and `prune.NCV`, respectively.
+
+`FREQ_FILE` and `FREQ_PATH` select the sparse Matsubara indices and must match the grid
+used by the embedding calculation. The embedding driver supplies `lanc.BETA` from the
+simulation temperature and `siam.NORBITALS` from the impurity size. `lanc.NOMEGA` is not
+needed for this sparse grid; it controls the number of points in the optional
+real-frequency calculation enabled with `REAL_FREQ=true`.
 
 #### Bath file
 

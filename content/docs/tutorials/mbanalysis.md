@@ -112,9 +112,8 @@ basis it uses the identity overlap.
 
 #### Choosing an interpolation scheme
 
-The example above uses Wannier interpolation. The command-line options in
-[Green-MBTools PR #86](https://github.com/Green-Phys/green-mbtools/pull/86)
-let you choose the scheme in `wannier_fock.py` and `nvnl_winter_analysis.py`.
+The example above uses Wannier interpolation. In `wannier_fock.py` and
+`nvnl_winter_analysis.py`, use `--interpolation` to choose the scheme.
 
 * `--interpolation wannier` (default) uses the same rectangular set of lattice translations for all orbital pairs.
 * `--interpolation ws` uses Wigner–Seitz (WS) distances to select the closest periodic images for each orbital pair.

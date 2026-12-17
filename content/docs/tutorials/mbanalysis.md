@@ -109,6 +109,22 @@ compute the one-body Hamiltonian and overlap matrix directly along the high-symm
 for an example.
 {{< /tip >}}
 
+#### Choosing an interpolation scheme
+
+The example above uses regular Wannier interpolation. In versions of
+`wannier_fock.py` and `nvnl_winter_analysis.py` that support `--interpolation`,
+you can choose between two schemes.
+
+* `--interpolation wannier` (default) uses the same rectangular set of lattice translations for all orbital pairs.
+* `--interpolation ws` uses Wigner–Seitz (WS) distances to select the closest periodic images for each orbital pair.
+  Equally close images contribute with equal weight.
+
+The WS option follows the minimal-distance replica selection (MDRS) principle
+used by [Wannier90's `use_ws_distance`](https://wannier90.readthedocs.io/en/latest/user_guide/wannier90/notes_interpolations/)
+([Pizzi et al., 2020, Eq. (47)](https://doi.org/10.1088/1361-648X/ab51ff)).
+The Green-MBTools scripts use atomic positions as orbital centers, an approximation
+when orthogonalization mixes orbitals on different sites.
+
 ### Step 3: Orthogonalization
 
 Simulations in _Green_ are performed in the atomic-orbital basis, which is non-orthogonal. The `green_mbtools.pesto.orth`

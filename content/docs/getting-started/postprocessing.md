@@ -10,6 +10,10 @@ thermodynamic utilities to obtain thermodynamic quantities.
 
 For the dataset layout and dimension conventions used by GREEN's HDF5 inputs and results, see the [HDF5 Data Formats reference](/docs/components/data-formats/).
 
+For orbital-resolved spectra along a band path or on the original k-mesh,
+see [Spectra from a checkpoint](/docs/tutorials/mbanalysis/#spectra-from-a-checkpoint)
+in the Green-MBTools tutorial.
+
 ### Spectral representation
 
 To obtain the spectral representation of a Green's function, the `Green` software stack provides an analytical continuation package.

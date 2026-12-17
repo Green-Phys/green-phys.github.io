@@ -103,10 +103,11 @@ interpolated quantities are Hermitian. The interpolation returns:
 * `Sk_int`: overlap matrix
 
 {{< tip >}}
-Interpolation accuracy depends on the density of the original Brillouin-zone grid. For better accuracy, use PySCF to
-compute the one-body Hamiltonian and overlap matrix directly along the high-symmetry path instead of interpolating them. See
-[examples/useful_scripts/nvnl_winter_analysis.py](https://github.com/Green-Phys/green-mbtools/tree/master/examples/useful_scripts/nvnl_winter_analysis.py)
-for an example.
+Interpolation accuracy depends on the original Brillouin-zone grid. The
+[spectral analysis script](#spectra-from-a-checkpoint) interpolates the Fock
+matrix and dynamic self-energy. For atomic-orbital input it evaluates the
+overlap directly on the path with PySCF. For input stored in an orthonormal
+basis it uses the identity overlap.
 {{< /tip >}}
 
 ### Step 3: Orthogonalization
@@ -207,6 +208,59 @@ if __name__ == "__main__":
     plt.plot(freqs_ev, Aw_traced)
     plt.show()
 ```
+
+## Spectra from a checkpoint
+
+The [spectral analysis script](https://github.com/Green-Phys/green-mbtools/blob/master/examples/useful_scripts/nvnl_winter_analysis.py)
+combines interpolation, Dyson reconstruction and Nevanlinna continuation.
+Check the script's `--help` for your release. The options below apply to
+versions that expose `--interpolation`.
+
+For example, from a Green-MBTools checkout, use the matching GW checkpoint,
+mean-field input and IR grid for a silicon band path.
+
+```bash
+python examples/useful_scripts/nvnl_winter_analysis.py \
+  --input input.h5 --sim sim.h5 --ir_file grid.h5 --method gw \
+  --interpolation wannier --bandpath L G X W K G --bandpts 100 \
+  --orth sao --out bands.h5
+```
+
+The script reads the iteration selected by `/iter` unless you pass `--iter N`.
+It writes orbital-resolved spectra to `bands.h5` and the sum over spin and
+selected orbitals at each k-point to `traced_bands.h5`.
+
+| Requested output | Options | Behavior |
+| --- | --- | --- |
+| Rectangular Wannier path | `--interpolation wannier` (default) | Uses a common rectangular set of lattice translations. |
+| Wigner–Seitz path | `--interpolation ws` | Uses shortest periodic images for each orbital pair and averages ties. Requires a full uniform mesh after symmetry expansion. |
+| Source mesh | `--wannier 0` | Skips path interpolation. Ignores `--interpolation`, `--bandpath` and `--bandpts`. The path coordinate is the source mesh index. |
+
+The switch `--wannier 1` enables either path scheme and is on by default.
+Both schemes use the stored orbital basis. WS assigns each orbital its atom's
+position, an approximation when orthogonalization mixes orbitals on different
+sites. The mean-field script `wannier_fock.py` also accepts
+`--interpolation wannier` and `--interpolation ws`.
+
+### Updating earlier spectral commands
+
+* Supply the required `--ir_file` for the simulation. Add `--legacy-ir` only
+  for the older IR grid format. This flag is independent of interpolation.
+* The default inverse temperature changed from 100 to the last entry of
+  `Selfenergy/mesh` in the selected iteration, falling back to `G_tau/mesh`.
+  Pass a positive, finite `--beta` to override it, for example `--beta 100`
+  if that matches the calculation.
+* Optional `--method gw`, `--method gf2` or `--method seet` records a
+  `method` attribute in both output files. It leaves the calculation unchanged.
+* `--orth sao` (default) uses symmetric Löwdin orbitals, `--orth co` uses
+  canonical Löwdin orbitals and `--orth mo` uses canonical molecular orbitals.
+  With `mo`, `--mo_range START STOP` selects a zero-based, stop-exclusive
+  slice for continuation. The default `0 -1` excludes the last orbital.
+* Remove the deprecated `--celltype` option. The script ignores it and reads
+  the cell geometry from the input file.
+
+For publication, follow the [GREEN citation guidance](/docs/publications/)
+and cite the methods used for the calculation and continuation.
 
 ## Other useful scripts
 

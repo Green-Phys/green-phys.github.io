@@ -110,6 +110,22 @@ overlap directly on the path with PySCF. For input stored in an orthonormal
 basis it uses the identity overlap.
 {{< /tip >}}
 
+#### Choosing an interpolation scheme
+
+The example above uses Wannier interpolation. The command-line options in
+[Green-MBTools PR #86](https://github.com/Green-Phys/green-mbtools/pull/86)
+let you choose the scheme in `wannier_fock.py` and `nvnl_winter_analysis.py`.
+
+* `--interpolation wannier` (default) uses the same rectangular set of lattice translations for all orbital pairs.
+* `--interpolation ws` uses Wigner–Seitz (WS) distances to select the closest periodic images for each orbital pair.
+  Equally close images contribute with equal weight.
+
+The WS option follows the minimal-distance replica selection (MDRS) principle
+used by [Wannier90's `use_ws_distance`](https://wannier90.readthedocs.io/en/latest/user_guide/wannier90/notes_interpolations/)
+([Pizzi et al., 2020](https://doi.org/10.1088/1361-648X/ab51ff)).
+The Green-MBTools scripts use atomic positions as orbital centers, an approximation
+when orthogonalization mixes orbitals on different sites.
+
 ### Step 3: Orthogonalization
 
 Simulations in _Green_ are performed in the atomic-orbital basis, which is non-orthogonal. The `green_mbtools.pesto.orth`
@@ -237,10 +253,9 @@ selected orbitals at each k-point to `traced_bands.h5`.
 | Source mesh | `--wannier 0` | Skips path interpolation. Ignores `--interpolation`, `--bandpath` and `--bandpts`. The path coordinate is the source mesh index. |
 
 The switch `--wannier 1` enables either path scheme and is on by default.
-Both schemes use the stored orbital basis. WS assigns each orbital its atom's
-position, an approximation when orthogonalization mixes orbitals on different
-sites. The mean-field script `wannier_fock.py` also accepts
-`--interpolation wannier` and `--interpolation ws`.
+The spectral script interpolates in the stored orbital basis. See
+[Choosing an interpolation scheme](#choosing-an-interpolation-scheme)
+for how the two schemes handle orbital centers.
 
 ### Updating earlier spectral commands
 

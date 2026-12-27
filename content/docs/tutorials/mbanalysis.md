@@ -268,8 +268,10 @@ for how the two schemes handle orbital centers.
   `method` attribute in both output files. It leaves the calculation unchanged.
 * `--orth sao` (default) uses symmetric Löwdin orbitals, `--orth co` uses
   canonical Löwdin orbitals and `--orth mo` uses canonical molecular orbitals.
-  With `mo`, `--mo_range START STOP` selects a zero-based, stop-exclusive
-  slice for continuation. The default `0 -1` excludes the last orbital.
+  With `--orth mo`, continuation includes all orbitals by default.
+  Use `--mo_range START STOP` for a zero-based, stop-exclusive slice.
+  To reproduce the previous behavior, pass `--mo_range 0 -1` to exclude
+  the last orbital.
 * Remove the deprecated `--celltype` option. The script ignores it and reads
   the cell geometry from the input file.
 
